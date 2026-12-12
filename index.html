@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas friend reveal</title>
+<meta name="claude:search" content="A playful Christmas friend (Secret Santa) reveal page. Visitors tap a wrapped red gift box several times while it shakes and cracks jokes, then it bursts open with confetti to reveal a photo in a polaroid frame. The page owner uploads the photo once and it stays for every visit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style id="css">
+:root{color-scheme:dark;--bg:#0c3326;--bg2:#08241b;--ink:#fbf4e6;--soft:#bcd3c6;--red:#e0313b;--red2:#a81b26;--gold:#f4c54a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#14513b 0%,var(--bg) 45%,var(--bg2) 100%);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+#snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:20}
+main{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:28px 16px 40px;min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center}
+h1{font:400 clamp(34px,6.5vw,56px)/1.05 Shrikhand,Georgia,serif;margin:8px 0 6px;color:var(--ink);text-shadow:0 3px 0 var(--red2)}
+.sub{color:var(--soft);margin:0 0 8px;max-width:34em}
+.stage{position:relative;flex:1;width:100%;display:grid;place-items:center;min-height:440px}
+/* gift */
+.gift{position:relative;width:min(300px,70vw);aspect-ratio:1/1.05;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;margin-top:40px}
+.gift:focus-visible{outline:3px solid var(--gold);outline-offset:12px;border-radius:12px}
+.box,.lid{position:absolute;left:0;right:0;background:linear-gradient(160deg,var(--red),var(--red2));border-radius:10px;box-shadow:inset 0 -14px 0 rgba(0,0,0,.14)}
+.box{top:28%;bottom:0;left:6%;right:6%}
+.lid{top:14%;height:20%;border-radius:12px;z-index:2;transform-origin:50% 100%;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.rib-v{position:absolute;top:0;bottom:0;left:50%;width:16%;transform:translateX(-50%);background:linear-gradient(90deg,#d9a52b,var(--gold) 40%,#ffe08a 55%,#d9a52b)}
+.rib-h{position:absolute;left:0;right:0;top:38%;height:16%;background:linear-gradient(#d9a52b,var(--gold) 40%,#ffe08a 55%,#d9a52b)}
+.bow{position:absolute;left:50%;top:-10%;width:60%;height:70%;transform:translateX(-50%);z-index:3}
+.bow i{position:absolute;bottom:20%;width:50%;height:80%;border:14px solid var(--gold);border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.bow i:first-child{left:2%;transform:rotate(-28deg)}
+.bow i:nth-child(2){right:2%;transform:rotate(28deg)}
+.bow b{position:absolute;left:50%;bottom:14%;width:24%;aspect-ratio:1;transform:translateX(-50%);background:#ffd25e;border-radius:50%;box-shadow:inset 0 -4px 0 #c8901c}
+.tag{position:absolute;right:-4%;top:46%;z-index:4;background:var(--ink);color:#2a1a10;font:400 15px Shrikhand,serif;padding:6px 12px 6px 18px;border-radius:4px 10px 10px 4px;transform:rotate(9deg);box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.tag::before{content:"";position:absolute;left:6px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--bg)}
+.shadow{position:absolute;left:10%;right:10%;bottom:-18px;height:24px;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);z-index:-1}
+.gift.s1{animation:shake .45s}
+.gift.s2{animation:shake2 .5s}
+.gift.s3{animation:shake3 .55s}
+.gift.s4{animation:shake4 .7s}
+.gift.boom .lid{animation:fly 1s cubic-bezier(.2,.7,.3,1) forwards}
+.gift.boom .box,.gift.boom .tag{animation:drop .6s .2s ease-in forwards}
+@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes shake2{20%{transform:rotate(-7deg) translateY(-6px)}50%{transform:rotate(6deg)}80%{transform:rotate(-4deg)}}
+@keyframes shake3{15%{transform:rotate(-10deg) translateY(-14px) scale(1.03)}40%{transform:rotate(9deg) translateY(-4px)}65%{transform:rotate(-7deg) translateY(-10px)}90%{transform:rotate(3deg)}}
+@keyframes shake4{10%{transform:translateX(-10px) rotate(-6deg) scale(1.05)}20%{transform:translateX(10px) rotate(6deg)}30%{transform:translateX(-12px) rotate(-8deg) scale(1.08)}40%{transform:translateX(12px) rotate(8deg)}50%{transform:translateX(-14px) rotate(-10deg) scale(1.1)}60%{transform:translateX(14px) rotate(10deg)}70%{transform:translateX(-10px) rotate(-6deg)}85%{transform:translateX(6px) scale(1.12)}}
+@keyframes fly{to{transform:translate(40vw,-90vh) rotate(260deg)}}
+@keyframes drop{to{transform:translateY(60px) scale(.6);opacity:0}}
+.bubble{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(380px,92vw);background:var(--ink);color:#2a1a10;font-weight:700;padding:12px 18px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:opacity .25s,transform .25s;z-index:5}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.bubble.hide{opacity:0;transform:translateX(-50%) translateY(8px)}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:28px}
+.dots span{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.18);transition:background .2s,transform .2s}
+.dots span.on{background:var(--gold);transform:scale(1.2)}
+.skip{margin-top:14px;background:none;border:0;color:var(--soft);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;min-height:44px;padding:0 12px}
+/* reveal */
+.reveal{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.drum{font:400 clamp(28px,5vw,40px)/1.1 Shrikhand,serif;color:var(--gold);margin:4px 0}
+.polaroid{position:relative;background:#fffdf7;padding:14px 14px 0;border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:rotate(-2.5deg);animation:pop .9s cubic-bezier(.2,1.4,.4,1) both;width:min(460px,88vw)}
+.polaroid img{display:block;width:100%;max-height:62vh;object-fit:cover;border-radius:2px;background:#ddd}
+.polaroid p{margin:0;padding:12px 4px 16px;color:#2a1a10;font:400 clamp(20px,4vw,26px)/1.15 Shrikhand,serif}
+.tape{position:absolute;top:-14px;left:50%;width:120px;height:30px;margin-left:-60px;background:rgba(244,197,74,.75);transform:rotate(3deg)}
+.hat{position:absolute;top:-46px;right:-30px;width:110px;transform:rotate(22deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+@keyframes pop{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(-2.5deg);opacity:1}}
+.fine{color:var(--soft);font-size:14px;margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 16px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 5px 0 var(--red2);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red2)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+/* owner panel */
+.panel{width:min(520px,100%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;margin-top:8px;text-align:start}
+.panel h2{font:400 24px/1.1 Shrikhand,serif;margin:0 0 6px}
+.panel p{margin:0 0 14px;color:var(--soft);font-size:15px}
+.drop{display:grid;place-items:center;gap:6px;border:2px dashed rgba(255,255,255,.3);border-radius:14px;padding:22px;cursor:pointer;text-align:center;min-height:150px;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--gold);background:rgba(244,197,74,.08)}
+.drop img{max-height:180px;max-width:100%;border-radius:8px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+label.f{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input[type=text]{width:100%;font:16px "DM Sans",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:var(--ink)}
+input[type=text]:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.panel .row{justify-content:flex-start;margin-top:16px}
+.msg{font-size:14px;margin-top:10px;color:var(--gold);min-height:1.4em}
+.ownerbar{position:fixed;right:12px;bottom:12px;z-index:30}
+.ownerbar .btn{min-height:44px;font-size:14px;padding:0 16px}
+.waiting{margin-top:30px;color:var(--soft)}
+.waiting .gift{cursor:default}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<canvas id="fx"></canvas>
+<main id="app"><h1>Your Christmas Friend is…</h1><p class="sub">Unwrapping the gift…</p></main>
+<div class="ownerbar" id="ownerbar" hidden></div>
+<script type="application/json" id="state">{"img":"photo.jpg","name":""}</script>
+<script id="js">
+{
+const state = JSON.parse(document.getElementById('state').textContent || '{}');
+const SRC_CSS = document.getElementById('css').textContent;
+const SRC_JS = document.getElementById('js').textContent;
+const app = document.getElementById('app');
+const ownerbar = document.getElementById('ownerbar');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let assets = null, artifact = null, mode = 'gift', taps = 0, pending = null;
+
+const LINES = [
+  "Tap me. Gently. I'm fragile. Emotionally.",
+  "Elves used 47 rolls of tape on this. Keep going.",
+  "Checking the naughty list… oh. Oh no. Okay, moving on.",
+  "Loading suspense… 99%… 99%… still 99%…",
+  "FINE. You win. Stand back!"
+];
+const TAPS = LINES.length;
+const CAPTIONS = [
+  "No refunds. No exchanges. No take-backs.",
+  "Santa approved this. Santa was tired.",
+  "Act surprised. Practise your face.",
+  "The elves have been sworn to secrecy."
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeImg = u => (typeof u === 'string' && (u.startsWith('/_blob/') || u.startsWith('https://') || u === 'photo.jpg')) ? u : '';
+
+const giftHTML = (extra='') => `
+  <button class="gift ${extra}" id="gift" aria-label="Tap the gift to unwrap it">
+    <span class="shadow"></span>
+    <span class="box"><span class="rib-v"></span><span class="rib-h"></span></span>
+    <span class="lid"><span class="rib-v"></span><span class="bow"><i></i><i></i><b></b></span></span>
+    <span class="tag">For you</span>
+  </button>`;
+
+function render(){
+  const img = safeImg(state.img);
+  if (mode === 'setup') return renderSetup();
+  if (!img){
+    app.innerHTML = `<h1>Your Christmas Friend is…</h1>
+      <p class="sub">Still being wrapped by very slow elves. Come back soon.</p>
+      <div class="stage waiting">${giftHTML()}</div>`;
+    return;
+  }
+  if (mode === 'gift'){
+    taps = 0;
+    app.innerHTML = `<h1>Who's your Christmas Friend?</h1>
+      <p class="sub">Tap the gift ${TAPS} times to unwrap it.</p>
+      <div class="stage">
+        <div class="bubble" id="bubble">${esc(LINES[0])}</div>
+        ${giftHTML()}
+      </div>
+      <div class="dots" id="dots">${LINES.map(()=>'<span></span>').join('')}</div>
+      <button class="skip" id="skip">Skip the drama</button>`;
+    document.getElementById('gift').addEventListener('click', tap);
+    document.getElementById('skip').addEventListener('click', () => { mode='reveal'; render(); burst(); });
+    const pre = new Image(); pre.src = img;
+    return;
+  }
+  // reveal
+  const who = state.name ? esc(state.name) : 'THIS legend';
+  const cap = CAPTIONS[Math.floor(Math.random()*CAPTIONS.length)];
+  app.innerHTML = `<h1>Ta-daaa!</h1>
+    <div class="reveal">
+      <div class="drum">Your Christmas Friend is ${who}</div>
+      <figure class="polaroid" style="margin:24px 0 8px">
+        <span class="tape"></span>
+        ${hatSVG()}
+        <img src="${esc(img)}" alt="Your Christmas Friend">
+        <p>${esc(cap)}</p>
+      </figure>
+      <p class="fine">Screenshot it before the elves change their minds.</p>
+      <div class="row">
+        <button class="btn" id="again">Do it again</button>
+        <button class="btn ghost" id="more">More confetti</button>
+      </div>
+    </div>`;
+  document.getElementById('again').addEventListener('click', () => { mode='gift'; render(); });
+  document.getElementById('more').addEventListener('click', burst);
+}
+
+function tap(){
+  const g = document.getElementById('gift');
+  const b = document.getElementById('bubble');
+  taps++;
+  document.querySelectorAll('#dots span').forEach((d,i)=>d.classList.toggle('on', i < taps));
+  g.className = 'gift';
+  void g.offsetWidth;
+  if (taps >= TAPS){
+    g.classList.add('s4');
+    b.classList.add('hide');
+    setTimeout(() => { b.textContent = LINES[TAPS-1]; b.classList.remove('hide'); }, 150);
+    setTimeout(() => { g.className='gift boom'; burst(); }, reduce ? 0 : 700);
+    setTimeout(() => { mode='reveal'; render(); }, reduce ? 50 : 1500);
+    g.removeEventListener('click', tap);
+    return;
+  }
+  g.classList.add('s' + Math.min(taps,3));
+  b.classList.add('hide');
+  setTimeout(() => { b.textContent = LINES[taps]; b.classList.remove('hide'); }, 150);
+  sparkle(g);
+}
+
+function hatSVG(){
+  return `<svg class="hat" viewBox="0 0 120 100" aria-hidden="true">
+    <path d="M14 78 C30 30 70 6 104 20 C92 30 84 50 82 78 Z" fill="#e0313b"/>
+    <path d="M14 78 C30 30 70 6 104 20 C98 26 94 34 90 44 C72 30 44 44 30 78 Z" fill="#a81b26" opacity=".35"/>
+    <rect x="6" y="72" width="88" height="20" rx="10" fill="#fffdf7"/>
+    <circle cx="106" cy="20" r="12" fill="#fffdf7"/></svg>`;
+}
+
+/* owner setup */
+function renderSetup(){
+  const img = safeImg(state.img);
+  app.innerHTML = `<h1>Wrap the secret</h1>
+    <div class="panel">
+      <h2>Pick the photo</h2>
+      <p>Upload it once. Everyone who opens this page gets the gift-box reveal, every time.</p>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif">
+        <span id="prev">${img ? `<img src="${esc(img)}" alt="Current photo">` : '<strong>Click or drop an image here</strong><br><span style="color:var(--soft);font-size:14px">JPG, PNG, WebP or GIF</span>'}</span>
+      </label>
+      <label class="f" for="name">Name to show (optional)</label>
+      <input type="text" id="name" maxlength="60" placeholder="Leave empty to keep it mysterious" value="${esc(state.name||'')}">
+      <div class="row">
+        <button class="btn" id="save">Wrap it up</button>
+        ${img ? '<button class="btn ghost" id="cancel">Cancel</button>' : ''}
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+    </div>`;
+  const file = document.getElementById('file'), drop = document.getElementById('drop');
+  const pick = f => {
+    if (!f || !/^image\/(png|jpeg|webp|gif)$/.test(f.type)) { say('Please choose a JPG, PNG, WebP or GIF image.'); return; }
+    pending = f;
+    const r = new FileReader();
+    r.onload = () => { const p=document.getElementById('prev'); p.innerHTML=''; const im=new Image(); im.src=r.result; im.alt='Chosen photo'; p.appendChild(im); };
+    r.readAsDataURL(f);
+    say('');
+  };
+  file.addEventListener('change', () => pick(file.files[0]));
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); pick(e.dataTransfer.files[0]); });
+  document.getElementById('save').addEventListener('click', save);
+  const c = document.getElementById('cancel'); if (c) c.addEventListener('click', () => { mode='gift'; pending=null; render(); });
+}
+const say = t => { const m=document.getElementById('msg'); if (m) m.textContent = t; };
+
+async function save(){
+  const name = document.getElementById('name').value.trim().slice(0,60);
+  const btn = document.getElementById('save');
+  if (!pending && !safeImg(state.img)) { say('Choose a photo first.'); return; }
+  if (!artifact) { say("Saving isn't available in this view."); return; }
+  btn.disabled = true;
+  try {
+    let url = state.img;
+    if (pending){
+      say('Uploading… the elves are carrying it.');
+      const res = await assets.upload(pending);
+      url = '/_blob/' + res.id;
+    }
+    say('Wrapping it up…');
+    await artifact.publish(buildDoc({img:url, name}));
+  } catch (e) {
+    btn.disabled = false;
+    if (e && e.code === 'conflict') return;
+    say('Something went wrong: ' + ((e && e.message) || 'try again'));
+  }
+}
+
+function buildDoc(s){
+  const json = JSON.stringify(s).replace(/</g,'\\u003c');
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>' + headMeta() + '<style id="css">' + SRC_CSS + '</style>\n</head>\n<body>\n<canvas id="snow"></canvas>\n<canvas id="fx"></canvas>\n<main id="app"><h1>Your Christmas Friend is…</h1><p class="sub">Unwrapping the gift…</p></main>\n<div class="ownerbar" id="ownerbar" hidden></div>\n<script type="application/json" id="state">' + json + '</scr' + 'ipt>\n<script id="js">' + SRC_JS + '</scr' + 'ipt>\n</body>\n</html>\n';
+}
+function headMeta(){
+  return '\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Christmas friend reveal</title>\n<meta name="claude:search" content="A playful Christmas friend (Secret Santa) reveal page. Visitors tap a wrapped red gift box several times while it shakes and cracks jokes, then it bursts open with confetti to reveal a photo in a polaroid frame. The page owner uploads the photo once and it stays for every visit.">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">\n';
+}
+
+/* snow */
+const sc = document.getElementById('snow'), sx = sc.getContext('2d');
+let flakes = [];
+function sizeSnow(){ sc.width = innerWidth*devicePixelRatio; sc.height = innerHeight*devicePixelRatio; fx.width = sc.width; fx.height = sc.height;
+  flakes = Array.from({length: Math.min(140, Math.round(innerWidth/8))}, () => ({x:Math.random()*sc.width, y:Math.random()*sc.height, r:(Math.random()*2.4+0.8)*devicePixelRatio, v:(Math.random()*0.6+0.3)*devicePixelRatio, d:Math.random()*6})); }
+function drawSnow(t){
+  sx.clearRect(0,0,sc.width,sc.height); sx.fillStyle='rgba(255,255,255,.8)';
+  for (const f of flakes){ f.y += f.v; f.x += Math.sin(t/1400 + f.d)*0.4*devicePixelRatio; if (f.y > sc.height) { f.y = -5; f.x = Math.random()*sc.width; }
+    sx.beginPath(); sx.arc(f.x,f.y,f.r,0,7); sx.fill(); }
+  if (!reduce) requestAnimationFrame(drawSnow);
+}
+
+/* confetti */
+const fx = document.getElementById('fx'), fc = fx.getContext('2d');
+let bits = [], running = false;
+const COLS = ['#e0313b','#f4c54a','#fbf4e6','#3fbf7f','#ff8fa3'];
+function burst(){
+  const w = fx.width, h = fx.height, n = reduce ? 0 : 180;
+  for (let i=0;i<n;i++) bits.push({x:w/2, y:h*0.45, vx:(Math.random()-0.5)*26*devicePixelRatio, vy:(-Math.random()*22-6)*devicePixelRatio, s:(Math.random()*8+5)*devicePixelRatio, r:Math.random()*6, vr:(Math.random()-0.5)*0.4, c:COLS[i%COLS.length], life:0});
+  if (!running) { running = true; requestAnimationFrame(tick); }
+}
+function sparkle(el){
+  if (reduce) return;
+  const b = el.getBoundingClientRect(), d = devicePixelRatio;
+  for (let i=0;i<24;i++) bits.push({x:(b.left+b.width/2)*d, y:(b.top+b.height*0.3)*d, vx:(Math.random()-0.5)*12*d, vy:(-Math.random()*10-2)*d, s:(Math.random()*5+3)*d, r:0, vr:0.2, c:i%2?'#f4c54a':'#fbf4e6', life:40});
+  if (!running) { running = true; requestAnimationFrame(tick); }
+}
+function tick(){
+  fc.clearRect(0,0,fx.width,fx.height);
+  bits = bits.filter(p => p.life < 160 && p.y < fx.height + 40);
+  for (const p of bits){ p.life++; p.vy += 0.55*devicePixelRatio; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    fc.save(); fc.translate(p.x,p.y); fc.rotate(p.r); fc.globalAlpha = Math.max(0, 1 - p.life/160); fc.fillStyle = p.c; fc.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); fc.restore(); }
+  if (bits.length) requestAnimationFrame(tick); else { running = false; fc.clearRect(0,0,fx.width,fx.height); }
+}
+
+addEventListener('resize', sizeSnow);
+sizeSnow(); requestAnimationFrame(drawSnow);
+if (!safeImg(state.img)) mode = 'gift';
+render();
+
+/* owner powers: only Editors get assets */
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [a, art] = await Promise.all([window.claude.use('assets'), window.claude.use('artifact')]);
+    if (!a || !art) return;
+    assets = a; artifact = art;
+    ownerbar.hidden = false;
+    ownerbar.innerHTML = `<button class="btn ghost" id="setup">${safeImg(state.img) ? 'Change photo' : 'Upload photo'}</button>`;
+    document.getElementById('setup').addEventListener('click', () => { mode = mode==='setup' ? 'gift' : 'setup'; render(); });
+    if (!safeImg(state.img)) { mode = 'setup'; render(); }
+  } catch (e) {}
+})();
+}
+</script>
+</body>
+</html>
