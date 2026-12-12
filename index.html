@@ -155,11 +155,11 @@ function render(){
     return;
   }
   // reveal
-  const who = state.name ? esc(state.name) : 'THIS legend';
+  const who = state.name ? 'Merry Christmas dear ' + esc(state.name) : 'Merry Christmas dear';
   const cap = CAPTIONS[Math.floor(Math.random()*CAPTIONS.length)];
   app.innerHTML = `<h1>Ta-daaa!</h1>
     <div class="reveal">
-      <div class="drum">Your Christmas Friend is ${who}</div>
+      <div class="drum">${who}</div>
       <figure class="polaroid" style="margin:24px 0 8px">
         <span class="tape"></span>
         ${hatSVG()}
