@@ -91,7 +91,7 @@ input[type=text]:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 <body>
 <canvas id="snow"></canvas>
 <canvas id="fx"></canvas>
-<main id="app"><h1>Your Christmas Friend is…</h1><p class="sub">Unwrapping the gift…</p></main>
+<main id="app"><h1>A gift for you</h1><p class="sub">Unwrapping the gift…</p></main>
 <div class="ownerbar" id="ownerbar" hidden></div>
 <script type="application/json" id="state">{"img":"photo.jpg","name":""}</script>
 <script id="js">
@@ -134,15 +134,15 @@ function render(){
   const img = safeImg(state.img);
   if (mode === 'setup') return renderSetup();
   if (!img){
-    app.innerHTML = `<h1>Your Christmas Friend is…</h1>
+    app.innerHTML = `<h1>A gift for you</h1>
       <p class="sub">Still being wrapped by very slow elves. Come back soon.</p>
       <div class="stage waiting">${giftHTML()}</div>`;
     return;
   }
   if (mode === 'gift'){
     taps = 0;
-    app.innerHTML = `<h1>Who's your Christmas Friend?</h1>
-      <p class="sub">Tap the gift ${TAPS} times to unwrap it.</p>
+    app.innerHTML = `<h1>Someone left you a gift!</h1>
+      <p class="sub">Tap it ${TAPS} times to see who it's from.</p>
       <div class="stage">
         <div class="bubble" id="bubble">${esc(LINES[0])}</div>
         ${giftHTML()}
@@ -267,7 +267,7 @@ async function save(){
 
 function buildDoc(s){
   const json = JSON.stringify(s).replace(/</g,'\\u003c');
-  return '<!DOCTYPE html>\n<html lang="en">\n<head>' + headMeta() + '<style id="css">' + SRC_CSS + '</style>\n</head>\n<body>\n<canvas id="snow"></canvas>\n<canvas id="fx"></canvas>\n<main id="app"><h1>Your Christmas Friend is…</h1><p class="sub">Unwrapping the gift…</p></main>\n<div class="ownerbar" id="ownerbar" hidden></div>\n<script type="application/json" id="state">' + json + '</scr' + 'ipt>\n<script id="js">' + SRC_JS + '</scr' + 'ipt>\n</body>\n</html>\n';
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>' + headMeta() + '<style id="css">' + SRC_CSS + '</style>\n</head>\n<body>\n<canvas id="snow"></canvas>\n<canvas id="fx"></canvas>\n<main id="app"><h1>A gift for you</h1><p class="sub">Unwrapping the gift…</p></main>\n<div class="ownerbar" id="ownerbar" hidden></div>\n<script type="application/json" id="state">' + json + '</scr' + 'ipt>\n<script id="js">' + SRC_JS + '</scr' + 'ipt>\n</body>\n</html>\n';
 }
 function headMeta(){
   return '\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Christmas friend reveal</title>\n<meta name="claude:search" content="A playful Christmas friend (Secret Santa) reveal page. Visitors tap a wrapped red gift box several times while it shakes and cracks jokes, then it bursts open with confetti to reveal a photo in a polaroid frame. The page owner uploads the photo once and it stays for every visit.">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">\n';
