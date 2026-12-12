@@ -150,7 +150,7 @@ function render(){
       <div class="dots" id="dots">${LINES.map(()=>'<span></span>').join('')}</div>
       <button class="skip" id="skip">Skip the drama</button>`;
     document.getElementById('gift').addEventListener('click', tap);
-    document.getElementById('skip').addEventListener('click', () => { mode='reveal'; render(); burst(); });
+    document.getElementById('skip').addEventListener('click', () => { jingle(0); mode='reveal'; render(); burst(); });
     const pre = new Image(); pre.src = img;
     return;
   }
@@ -173,13 +173,14 @@ function render(){
       </div>
     </div>`;
   document.getElementById('again').addEventListener('click', () => { mode='gift'; render(); });
-  document.getElementById('more').addEventListener('click', burst);
+  document.getElementById('more').addEventListener('click', () => { burst(); sleigh(); });
 }
 
 function tap(){
   const g = document.getElementById('gift');
   const b = document.getElementById('bubble');
   taps++;
+  if (taps < TAPS) ding(taps); else jingle(reduce ? 0 : 0.65);
   document.querySelectorAll('#dots span').forEach((d,i)=>d.classList.toggle('on', i < taps));
   g.className = 'gift';
   void g.offsetWidth;
@@ -204,6 +205,58 @@ function hatSVG(){
     <path d="M14 78 C30 30 70 6 104 20 C98 26 94 34 90 44 C72 30 44 44 30 78 Z" fill="#a81b26" opacity=".35"/>
     <rect x="6" y="72" width="88" height="20" rx="10" fill="#fffdf7"/>
     <circle cx="106" cy="20" r="12" fill="#fffdf7"/></svg>`;
+}
+
+/* sound: Jingle Bells (public domain), synthesised so no audio file is needed */
+let ac = null;
+function audio(){
+  try {
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+  } catch (e) { ac = null; }
+  return ac;
+}
+function bell(t, f, dur, vol){
+  const a = ac, out = a.createGain();
+  out.gain.setValueAtTime(0.0001, t);
+  out.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+  out.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  out.connect(a.destination);
+  for (const [m, v] of [[1, 1], [2, 0.35], [2.76, 0.25], [5.4, 0.08]]){
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = 'sine'; o.frequency.value = f * m; g.gain.value = v;
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.05);
+  }
+}
+let noiseBuf = null;
+function shake(t, vol){
+  const a = ac;
+  if (!noiseBuf){ noiseBuf = a.createBuffer(1, a.sampleRate * 0.2, a.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const src = a.createBufferSource(), hp = a.createBiquadFilter(), g = a.createGain();
+  src.buffer = noiseBuf; hp.type = 'highpass'; hp.frequency.value = 7000;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+  src.connect(hp); hp.connect(g); g.connect(a.destination); src.start(t); src.stop(t + 0.15);
+}
+function ding(n){
+  if (!audio()) return;
+  const t = ac.currentTime + 0.01;
+  bell(t, 880 * Math.pow(2, n / 6), 0.6, 0.18);
+  shake(t, 0.12);
+}
+function sleigh(){
+  if (!audio()) return;
+  const t = ac.currentTime + 0.01;
+  for (let i = 0; i < 8; i++) shake(t + i * 0.09, 0.15);
+}
+function jingle(delay){
+  if (!audio()) return;
+  const E = 659.25, G = 783.99, C = 523.25, D = 587.33, beat = 0.24;
+  const tune = [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,0.5],[E,4]];
+  let t = ac.currentTime + 0.05 + delay;
+  const start = t;
+  for (const [f, len] of tune){ bell(t, f, Math.max(0.5, len * beat * 1.6), 0.22); t += len * beat; }
+  for (let i = 0; start + i * beat / 2 < t; i++) shake(start + i * beat / 2, i % 2 ? 0.07 : 0.14);
+  bell(t - 4 * beat, E / 2, 1.6, 0.12); bell(t - 4 * beat, C, 1.6, 0.1);
 }
 
 /* owner setup */
